@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JCorp — на ваше удовольствие!</title>
+<meta name="description" content="JCorp — маленькая компания. LEMStudio — бесплатная студия звукозаписи для Windows, YA Launcher — простой лаунчер Minecraft. Напишите нам: JCorp-official@ya.ru">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAAEGCAMAAAA9o9tzAAAA21BMVEX///8AAADbtpCQZjo6OjoAOjo6OmZmkLbb/////9uQOgAAADqQ2///25A6AAAAZrbb27a2tpCQZmZmZjo6OgBmZmaQtra229s6ZmZmOgA6ZpC22///27ZmOjo6Zrbb2/+2ZjoAOmY6kNtmZpC2tra2ttvb29vbtra2kGYAOpCQkLYAAGa2/////7ZmAAD/29vbtma2ZgD/tmbbkDpmtv8AZp0AZoEAWGYASUkAOigAKAAAFwAXAAAAACEgAAAAAElJAABYAABmtraQ29vb/9uQtttmttuQkGa2kJBBViycAAAEpklEQVR42u2d6VbbMBBGo8QEjEsKJIFCU0pIGpYWim2673vf/4maFZKRbMspp50ZvvuvnJSTe2SNZiR5qFQAAAAAAAAAAAAAAAAAAAAAAAAAAABQjhmhTmpeTp+gIXbK/Ay10+VnLDtVfndQT1t4gR70oAe9f+CnW0+ZnXY9vTmn7afQTm29RwS1ygHAlGotmASWlfrqmja5cH1+2YvuKdPbaCws6/ehBz3oQQ960IMe9KAHPehBD3rQgx70oAc96EEPetCDHvSgBz3oQU+Q3ubWdjNoTc9zg3p7Z5ftoXVJvbBaaxgH0YMdlopl9MLqnskh2n8oWK/zyBQSHTyWqZc/cHPUWQ2hn17HV46boI9eeGjKccAmzHjoVRumLF0u138K9UoP3YQjGXqLl7LE+RXolYopht/1tHy9jYZZGhbDl6uXbVfv9Z8MRhz3T5ot50dOOYTPPL0Mu+6Z9cU7J/ZHnz7jrXd+USbten7YEKXniplR7oJ92RKkFzumU1G6NZ+Z8tZLlouFlw0RevbE81zIwpoEvXj5ZXqao3JeGJK/SUImQYnxsm49miVTrOEM7HJ4NjP0Ujp4V2V/74CDXIaeNXhMyptb0ks5po+3pkcHT/CrNy49OniCd+YdenTwWKzPt6eXaIkrbr1Yz+A59GgRK/pMzNZL1YRNlx6tYuWueU49+mxeSbaz9RJFgcWhFysKLLYenXqSFz2HHvm39De9qV6iKW7aerqmHtV7oWvqUb2XF6qmHtV71ZC86o2+cq7ea8GRZfalVerNf+1MvTdiA6eX3lupgXPxe3vqySkX/PTeCdWju+p3U++90FU9S4+k0NCD3n/3u/5xmqcnKOXM0IuV6LmzFrK18uGj2HrIqUdOgz59FlzuOSoGsuyJ1nPUeySydL+oKtbprqayvQh6Uvn1QmbOOZxjjruKdPCib+si9cYeEW2eGpJFz5x+l7kPOA2Qi1dpO9Z91COhByg3c2xldfIu4WDLfqFrGEmk6+VxukYXCiE7ZX56VxWhh5eJ5+BVZJ5/+eiNVWSerPvojRcBeuFKRmxJ/B7NilX/yYgtxa86zTxEXtopfAvvepQSI3HyFQzfTT4q9EbZRs57ht0f2eMsZbslvGxlLAg/F8JHLPLpHNFx9HvY3yUfopNP1N2I8PjXo+lflwjqvR3Hu3iK7ok7iY3Ims8X+nQKvxNY9HRqG77YqJ59Vgqgq4GSncHJvnBcFFyURRd7+MrXRZ0+31LKLg9LTr9RJw2+paKjfjoo8/9T5gHXUT/5NwiaNUFhHJDSnIq3YOSvu2MwTgdc5b1XA6S5tgqcsx1neV/4gC50M2OdzKXO0nfVv+MH81w1dtf2WY0AOzUjKhXP3F2LerRhpbvvI/NU7jxn9ykK2r2d/pDf7WaQs6kv1c9721urn4AyY+kecyaSUUSly9mx6YFYRHWZRnN8OlgWP6ClWzx2+fXIzWOzVISZP7GQ8oTuKZYbj6BHX2OWrZu95+BJq8BtV6zb1DCjp7gx9TNmDamXZtDfbgazPHMlqLfP+LaEBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKOYPL39ecVO7v14AAAAASUVORK5CYII=">
+<style>
+  :root {
+    --black: #000;
+    --white: #fff;
+    --gray: #555;
+    --line: #e0e0e0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.6;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--white);
+    border-bottom: 1px solid var(--black);
+  }
+  header .container {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 18px; padding-bottom: 18px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 700; font-size: 1.3rem; letter-spacing: 0.04em;
+    text-decoration: none; color: var(--black);
+  }
+  .brand img { width: 38px; height: 38px; }
+  nav { display: flex; gap: 28px; }
+  nav a {
+    color: var(--black); text-decoration: none; font-size: 0.95rem;
+    padding: 6px 2px; border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  nav a:hover { border-bottom-color: var(--black); }
+  .btn {
+    display: inline-block; padding: 14px 32px;
+    font-size: 1rem; font-weight: 600; text-decoration: none;
+    border: 2px solid var(--black);
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-solid { background: var(--black); color: var(--white); }
+  .btn-solid:hover { background: var(--white); color: var(--black); }
+  .btn-ghost { background: var(--white); color: var(--black); }
+  .btn-ghost:hover { background: var(--black); color: var(--white); }
+  .hero { padding: 110px 0 90px; text-align: center; }
+  .hero img { width: 130px; height: 130px; margin-bottom: 34px; }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-weight: 800; letter-spacing: -0.02em; margin-bottom: 22px;
+  }
+  .hero p {
+    font-size: 1.2rem; color: var(--gray);
+    max-width: 560px; margin: 0 auto 44px;
+  }
+  .hero .btns { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+  section { padding: 90px 0; border-top: 1px solid var(--black); }
+  .section-title {
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 800; letter-spacing: -0.01em; margin-bottom: 20px;
+  }
+  .about-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 40px; margin-top: 56px; text-align: center;
+  }
+  .stat-num { font-size: 2.6rem; font-weight: 800; }
+  .stat-label { color: var(--gray); font-size: 0.95rem; margin-top: 6px; }
+  .about-text { max-width: 640px; color: var(--gray); font-size: 1.05rem; }
+  .apps-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 36px; margin-top: 56px;
+  }
+  .app-card {
+    border: 2px solid var(--black); padding: 40px 36px;
+    background: var(--white);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .app-card:hover {
+    transform: translate(-6px, -6px);
+    box-shadow: 8px 8px 0 var(--black);
+  }
+  .app-card img { width: 84px; height: 84px; margin-bottom: 24px; }
+  .app-card h3 {
+    font-size: 1.5rem; font-weight: 800; margin-bottom: 14px;
+  }
+  .app-card .tag {
+    display: inline-block; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid var(--black); padding: 4px 12px; margin-bottom: 20px;
+  }
+  .app-card p { color: var(--gray); margin-bottom: 22px; }
+  .app-card ul { list-style: none; margin-bottom: 30px; }
+  .app-card li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 9px 0; border-bottom: 1px solid var(--line);
+    color: var(--gray); font-size: 0.96rem;
+  }
+  .app-card li:last-child { border-bottom: none; }
+  .app-card li svg { flex-shrink: 0; margin-top: 3px; }
+  .app-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; color: var(--black); text-decoration: none;
+    border-bottom: 2px solid var(--black); padding-bottom: 2px;
+  }
+  .app-link:hover { opacity: 0.7; }
+  .principles-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 40px; margin-top: 56px;
+  }
+  .principle svg { margin-bottom: 20px; }
+  .principle h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; }
+  .principle p { color: var(--gray); font-size: 0.97rem; }
+  .donate { text-align: center; }
+  .donate .tag {
+    display: inline-block; border: 2px solid var(--black);
+    padding: 6px 18px; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 26px; background: var(--black); color: var(--white);
+  }
+  .donate p { color: var(--gray); max-width: 640px; margin: 0 auto 20px; }
+  .donate .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    margin: 44px 0 8px; text-align: left;
+  }
+  .donate .step { border: 1px solid var(--black); padding: 28px 26px; }
+  .donate .step svg { width: 34px; height: 34px; margin-bottom: 18px; }
+  .donate .step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+  .donate .step p { color: var(--gray); font-size: 0.94rem; margin: 0; max-width: none; }
+  .donate-note {
+    margin-top: 40px; padding: 22px 26px; border: 1px dashed var(--black);
+    color: var(--gray); font-size: 0.95rem; max-width: 640px; margin-left: auto; margin-right: auto;
+  }
+  @media (max-width: 760px) {
+    .donate .steps { grid-template-columns: 1fr; }
+  }
+  .contact { text-align: center; }
+  .contact img { width: 90px; height: 90px; margin-bottom: 28px; }
+  .contact p { color: var(--gray); max-width: 520px; margin: 0 auto 36px; }
+  .contact .mail {
+    display: inline-block; font-size: 1.4rem; font-weight: 700;
+    color: var(--black); text-decoration: none;
+    border: 2px solid var(--black); padding: 16px 36px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .contact .mail:hover { background: var(--black); color: var(--white); }
+  footer {
+    border-top: 1px solid var(--black); padding: 34px 0;
+  }
+  footer .container {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px; color: var(--gray); font-size: 0.9rem;
+  }
+  footer .fbrand {
+    display: flex; align-items: center; gap: 10px; color: var(--black);
+    font-weight: 700;
+  }
+  footer img { width: 26px; height: 26px; }
+  @media (max-width: 860px) {
+    .about-grid, .principles-grid { grid-template-columns: 1fr; gap: 34px; }
+    .apps-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .hero { padding: 80px 0 70px; }
+    section { padding: 70px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="brand" href="#top"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAAEGCAMAAAA9o9tzAAAA21BMVEX///8AAADbtpCQZjo6OjoAOjo6OmZmkLbb/////9uQOgAAADqQ2///25A6AAAAZrbb27a2tpCQZmZmZjo6OgBmZmaQtra229s6ZmZmOgA6ZpC22///27ZmOjo6Zrbb2/+2ZjoAOmY6kNtmZpC2tra2ttvb29vbtra2kGYAOpCQkLYAAGa2/////7ZmAAD/29vbtma2ZgD/tmbbkDpmtv8AZp0AZoEAWGYASUkAOigAKAAAFwAXAAAAACEgAAAAAElJAABYAABmtraQ29vb/9uQtttmttuQkGa2kJBBViycAAAEpklEQVR42u2d6VbbMBBGo8QEjEsKJIFCU0pIGpYWim2673vf/4maFZKRbMspp50ZvvuvnJSTe2SNZiR5qFQAAAAAAAAAAAAAAAAAAAAAAAAAAABQjhmhTmpeTp+gIXbK/Ay10+VnLDtVfndQT1t4gR70oAe9f+CnW0+ZnXY9vTmn7afQTm29RwS1ygHAlGotmASWlfrqmja5cH1+2YvuKdPbaCws6/ehBz3oQQ960IMe9KAHPehBD3rQgx70oAc96EEPetCDHvSgBz3oQU+Q3ubWdjNoTc9zg3p7Z5ftoXVJvbBaaxgH0YMdlopl9MLqnskh2n8oWK/zyBQSHTyWqZc/cHPUWQ2hn17HV46boI9eeGjKccAmzHjoVRumLF0u138K9UoP3YQjGXqLl7LE+RXolYopht/1tHy9jYZZGhbDl6uXbVfv9Z8MRhz3T5ot50dOOYTPPL0Mu+6Z9cU7J/ZHnz7jrXd+USbten7YEKXniplR7oJ92RKkFzumU1G6NZ+Z8tZLlouFlw0RevbE81zIwpoEvXj5ZXqao3JeGJK/SUImQYnxsm49miVTrOEM7HJ4NjP0Ujp4V2V/74CDXIaeNXhMyptb0ks5po+3pkcHT/CrNy49OniCd+YdenTwWKzPt6eXaIkrbr1Yz+A59GgRK/pMzNZL1YRNlx6tYuWueU49+mxeSbaz9RJFgcWhFysKLLYenXqSFz2HHvm39De9qV6iKW7aerqmHtV7oWvqUb2XF6qmHtV71ZC86o2+cq7ea8GRZfalVerNf+1MvTdiA6eX3lupgXPxe3vqySkX/PTeCdWju+p3U++90FU9S4+k0NCD3n/3u/5xmqcnKOXM0IuV6LmzFrK18uGj2HrIqUdOgz59FlzuOSoGsuyJ1nPUeySydL+oKtbprqayvQh6Uvn1QmbOOZxjjruKdPCib+si9cYeEW2eGpJFz5x+l7kPOA2Qi1dpO9Z91COhByg3c2xldfIu4WDLfqFrGEmk6+VxukYXCiE7ZX56VxWhh5eJ5+BVZJ5/+eiNVWSerPvojRcBeuFKRmxJ/B7NilX/yYgtxa86zTxEXtopfAvvepQSI3HyFQzfTT4q9EbZRs57ht0f2eMsZbslvGxlLAg/F8JHLPLpHNFx9HvY3yUfopNP1N2I8PjXo+lflwjqvR3Hu3iK7ok7iY3Ims8X+nQKvxNY9HRqG77YqJ59Vgqgq4GSncHJvnBcFFyURRd7+MrXRZ0+31LKLg9LTr9RJw2+paKjfjoo8/9T5gHXUT/5NwiaNUFhHJDSnIq3YOSvu2MwTgdc5b1XA6S5tgqcsx1neV/4gC50M2OdzKXO0nfVv+MH81w1dtf2WY0AOzUjKhXP3F2LerRhpbvvI/NU7jxn9ykK2r2d/pDf7WaQs6kv1c9721urn4AyY+kecyaSUUSly9mx6YFYRHWZRnN8OlgWP6ClWzx2+fXIzWOzVISZP7GQ8oTuKZYbj6BHX2OWrZu95+BJq8BtV6zb1DCjp7gx9TNmDamXZtDfbgazPHMlqLfP+LaEBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKOYPL39ecVO7v14AAAAASUVORK5CYII=" alt="JCorp">JCorp</a>
+    <nav>
+      <a href="#about">О нас</a>
+      <a href="#apps">Приложения</a>
+      <a href="#principles">Принципы</a>
+      <a href="#donate">Задонатить</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:none">
+    <div class="container">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAAEGCAMAAAA9o9tzAAAA21BMVEX///8AAADbtpCQZjo6OjoAOjo6OmZmkLbb/////9uQOgAAADqQ2///25A6AAAAZrbb27a2tpCQZmZmZjo6OgBmZmaQtra229s6ZmZmOgA6ZpC22///27ZmOjo6Zrbb2/+2ZjoAOmY6kNtmZpC2tra2ttvb29vbtra2kGYAOpCQkLYAAGa2/////7ZmAAD/29vbtma2ZgD/tmbbkDpmtv8AZp0AZoEAWGYASUkAOigAKAAAFwAXAAAAACEgAAAAAElJAABYAABmtraQ29vb/9uQtttmttuQkGa2kJBBViycAAAEpklEQVR42u2d6VbbMBBGo8QEjEsKJIFCU0pIGpYWim2673vf/4maFZKRbMspp50ZvvuvnJSTe2SNZiR5qFQAAAAAAAAAAAAAAAAAAAAAAAAAAABQjhmhTmpeTp+gIXbK/Ay10+VnLDtVfndQT1t4gR70oAe9f+CnW0+ZnXY9vTmn7afQTm29RwS1ygHAlGotmASWlfrqmja5cH1+2YvuKdPbaCws6/ehBz3oQQ960IMe9KAHPehBD3rQgx70oAc96EEPetCDHvSgBz3oQU+Q3ubWdjNoTc9zg3p7Z5ftoXVJvbBaaxgH0YMdlopl9MLqnskh2n8oWK/zyBQSHTyWqZc/cHPUWQ2hn17HV46boI9eeGjKccAmzHjoVRumLF0u138K9UoP3YQjGXqLl7LE+RXolYopht/1tHy9jYZZGhbDl6uXbVfv9Z8MRhz3T5ot50dOOYTPPL0Mu+6Z9cU7J/ZHnz7jrXd+USbten7YEKXniplR7oJ92RKkFzumU1G6NZ+Z8tZLlouFlw0RevbE81zIwpoEvXj5ZXqao3JeGJK/SUImQYnxsm49miVTrOEM7HJ4NjP0Ujp4V2V/74CDXIaeNXhMyptb0ks5po+3pkcHT/CrNy49OniCd+YdenTwWKzPt6eXaIkrbr1Yz+A59GgRK/pMzNZL1YRNlx6tYuWueU49+mxeSbaz9RJFgcWhFysKLLYenXqSFz2HHvm39De9qV6iKW7aerqmHtV7oWvqUb2XF6qmHtV71ZC86o2+cq7ea8GRZfalVerNf+1MvTdiA6eX3lupgXPxe3vqySkX/PTeCdWju+p3U++90FU9S4+k0NCD3n/3u/5xmqcnKOXM0IuV6LmzFrK18uGj2HrIqUdOgz59FlzuOSoGsuyJ1nPUeySydL+oKtbprqayvQh6Uvn1QmbOOZxjjruKdPCib+si9cYeEW2eGpJFz5x+l7kPOA2Qi1dpO9Z91COhByg3c2xldfIu4WDLfqFrGEmk6+VxukYXCiE7ZX56VxWhh5eJ5+BVZJ5/+eiNVWSerPvojRcBeuFKRmxJ/B7NilX/yYgtxa86zTxEXtopfAvvepQSI3HyFQzfTT4q9EbZRs57ht0f2eMsZbslvGxlLAg/F8JHLPLpHNFx9HvY3yUfopNP1N2I8PjXo+lflwjqvR3Hu3iK7ok7iY3Ims8X+nQKvxNY9HRqG77YqJ59Vgqgq4GSncHJvnBcFFyURRd7+MrXRZ0+31LKLg9LTr9RJw2+paKjfjoo8/9T5gHXUT/5NwiaNUFhHJDSnIq3YOSvu2MwTgdc5b1XA6S5tgqcsx1neV/4gC50M2OdzKXO0nfVv+MH81w1dtf2WY0AOzUjKhXP3F2LerRhpbvvI/NU7jxn9ykK2r2d/pDf7WaQs6kv1c9721urn4AyY+kecyaSUUSly9mx6YFYRHWZRnN8OlgWP6ClWzx2+fXIzWOzVISZP7GQ8oTuKZYbj6BHX2OWrZu95+BJq8BtV6zb1DCjp7gx9TNmDamXZtDfbgazPHMlqLfP+LaEBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKOYPL39ecVO7v14AAAAASUVORK5CYII=" alt="JCorp">
+      <h1>На ваше удовольствие!</h1>
+      <p>JCorp — маленькая компания, которая делает простые и честные программы. Никакой лишней мишуры — только то, что нужно.</p>
+      <div class="btns">
+        <a class="btn btn-solid" href="#apps">Наши приложения</a>
+        <a class="btn btn-ghost" href="#contact">Написать нам</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">О нас</h2>
+      <p class="about-text">JCorp — небольшая независимая команда. Мы сами придумываем, разрабатываем и поддерживаем свои проекты: от студии звукозаписи до лаунчера Minecraft. Каждая программа сделана вручную и остаётся бесплатной.</p>
+      <div class="about-grid">
+        <div><div class="stat-num">2</div><div class="stat-label">готовых приложения</div></div>
+        <div><div class="stat-num">100%</div><div class="stat-label">сделано своими руками</div></div>
+        <div><div class="stat-num">0₽</div><div class="stat-label">цена для пользователя</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="container">
+      <h2 class="section-title">Наши приложения</h2>
+      <div class="apps-grid">
+        <div class="app-card">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOoAAAD8AQAAAABRYAVlAAABoklEQVRYw+3ZUYqDMBDG8Ql5yKNH8CjpzWLZi81RcgQffZBkE1drzHYm7dbCFkYoRX6FVqE+fH+I3IEQZ6AOm9mTbDIPJKvMQB8OITBsESZV/tLyJA59YnO8kOIYO4SxLz8PrjibDYK3JAeNgI7kqBJHmq8I1/IcjowFe8hsK/7aL8rV7BH0/r12YdQ7X8DUPOx3bjyNYWUAgvs/8rwQyRN0HI/pLXF4kAfD8nqrN/Y3zt8fA6iK9TmcXvlfWXNocreyWzjdKYZDEpb1Czyni3uQscXqPJ5K9uoOuxunBwrHQ35+PcvTxkAwbGyFf3Foci8sLCwsLCwsLCwsLCwsLPyRrDiez2LLjTkfyJrhfbx7mn92RUNtXIdVcmHNsWd4KQ80E5Pn/+Q7U2+x5T7PphyKQzVSj8eROjaYHMh7Zn2neN3uKV6X/3czUx0sxwOfNG78jpyylR6Ct05UlJ6StyBTFrA3s2bYX/aEdY+xZlfxlalr2IxvjXTXCH+HbHisijkbjuV98bqOjodkWaXWrhk8G7m0FVvpVKsfCL2NTPwKfwNZ5BXIOZaBIAAAAABJRU5ErkJggg==" alt="LEMStudio">
+          <h3>LEMStudio</h3>
+          <span class="tag">Windows · Звукозапись</span>
+          <p>Бесплатная студия звукозаписи для Windows. Запишите свой голос поверх минуса, наложите эффекты и экспортируйте трек в WAV — без установки и регистрации.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Запись голоса поверх минуса</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Несколько дорожек и эффекты</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Поддержка VST2-плагинов</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Экспорт в WAV, без установки и аккаунтов</li>
+          </ul>
+          <a class="app-link" href="https://lemstudio-site.github.io/">Открыть сайт LEMStudio<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2V9" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="app-card">
+          <img src="data:image/png;base64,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" alt="YA Launcher">
+          <h3>YA Launcher</h3>
+          <span class="tag">Minecraft · Лаунчер</span>
+          <p>Yet Another Launcher — простой лаунчер Minecraft под девизом «Простота это круто!». Скачал, запустил, играешь — всё в одном окне.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>103 версии игры из коробки — релизы и снапшоты</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Автоматический поиск Java</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Кнопки «Серверы», «Моды» и «Папка игры» в одном окне</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Простота это круто!</li>
+          </ul>
+          <a class="app-link" href="https://yalauncher.github.io/">Открыть сайт YALauncher<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2V9" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="container">
+      <h2 class="section-title">Наши принципы</h2>
+      <div class="principles-grid">
+        <div class="principle">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M19 3L7 19H16L14 31L27 14H18L19 3Z" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <h3>Скорость</h3>
+          <p>Программы стартуют мгновенно и не тормозят. Вы нажали кнопку — она сработала.</p>
+        </div>
+        <div class="principle">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="4" y="4" width="26" height="26" rx="3" stroke="#000" stroke-width="2.4"/><path d="M4 13H30M13 13V30" stroke="#000" stroke-width="2.4"/></svg>
+          <h3>Простота</h3>
+          <p>В интерфейсе нет ничего лишнего. Разобраться можно за минуту — без инструкций.</p>
+        </div>
+        <div class="principle">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M5 18L13 26L29 8" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Честность</h3>
+          <p>Никакой рекламы, слежки и скрытых платежей. Бесплатное — значит бесплатное.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="donate" class="donate">
+    <div class="container">
+      <span class="tag">Скоро</span>
+      <h2 class="section-title">Задонатить</h2>
+      <p>Совсем скоро мы откроем монетизацию — и вы сможете отправлять нам деньги <strong>просто так</strong>. Без подписок, без премиум-аккаунтов, без «золотых монет» и прочих выдуманных валют. Настоящая кнопка «Задонатить» появится на этом месте в ближайшее время.</p>
+      <p>Наши приложения бесплатны и остаются бесплатными — это принцип, а не маркетинговая уловка. Донат не откроет вам новых функций, не ускорит загрузку и не выделит цветным ником. Это просто способ сказать «спасибо, ребята, продолжайте» — если наши программы сделали вашу жизнь чуть приятнее.</p>
+      <p>Все собранные деньги пойдут на развитие проектов: оплату серверов и доменов, новые версии LEMStudio и YA Launcher, а также на кофе, без которого ни одна строка кода в этой компании не была бы написана.</p>
+      <div class="steps">
+        <div class="step">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <h3>Как это будет работать</h3>
+          <p>Кнопка доната появится на этом сайте и в наших приложениях. Нажали — отправили любую сумму — всё. Никакой обязательной регистрации ради перевода.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6"/><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/></svg>
+          <h3>Что это даёт нам</h3>
+          <p>Возможность тратить больше времени на разработку и не думать, чем платить за хостинг в следующем месяце. Каждая копейка идёт в дело.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          <h3>Что это даёт вам</h3>
+          <p>Чувство причастности: вы поддержали маленькую независимую команду. Ну и наше искреннее спасибо — мы будем читать каждое сообщение донатеров.</p>
+        </div>
+      </div>
+      <div class="donate-note">Мы не объявляли точную дату запуска — но это случится очень скоро. Следите за обновлениями на этом сайте и на страницах наших приложений.</div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAAEGCAMAAAA9o9tzAAAA21BMVEX///8AAADbtpCQZjo6OjoAOjo6OmZmkLbb/////9uQOgAAADqQ2///25A6AAAAZrbb27a2tpCQZmZmZjo6OgBmZmaQtra229s6ZmZmOgA6ZpC22///27ZmOjo6Zrbb2/+2ZjoAOmY6kNtmZpC2tra2ttvb29vbtra2kGYAOpCQkLYAAGa2/////7ZmAAD/29vbtma2ZgD/tmbbkDpmtv8AZp0AZoEAWGYASUkAOigAKAAAFwAXAAAAACEgAAAAAElJAABYAABmtraQ29vb/9uQtttmttuQkGa2kJBBViycAAAEpklEQVR42u2d6VbbMBBGo8QEjEsKJIFCU0pIGpYWim2673vf/4maFZKRbMspp50ZvvuvnJSTe2SNZiR5qFQAAAAAAAAAAAAAAAAAAAAAAAAAAABQjhmhTmpeTp+gIXbK/Ay10+VnLDtVfndQT1t4gR70oAe9f+CnW0+ZnXY9vTmn7afQTm29RwS1ygHAlGotmASWlfrqmja5cH1+2YvuKdPbaCws6/ehBz3oQQ960IMe9KAHPehBD3rQgx70oAc96EEPetCDHvSgBz3oQU+Q3ubWdjNoTc9zg3p7Z5ftoXVJvbBaaxgH0YMdlopl9MLqnskh2n8oWK/zyBQSHTyWqZc/cHPUWQ2hn17HV46boI9eeGjKccAmzHjoVRumLF0u138K9UoP3YQjGXqLl7LE+RXolYopht/1tHy9jYZZGhbDl6uXbVfv9Z8MRhz3T5ot50dOOYTPPL0Mu+6Z9cU7J/ZHnz7jrXd+USbten7YEKXniplR7oJ92RKkFzumU1G6NZ+Z8tZLlouFlw0RevbE81zIwpoEvXj5ZXqao3JeGJK/SUImQYnxsm49miVTrOEM7HJ4NjP0Ujp4V2V/74CDXIaeNXhMyptb0ks5po+3pkcHT/CrNy49OniCd+YdenTwWKzPt6eXaIkrbr1Yz+A59GgRK/pMzNZL1YRNlx6tYuWueU49+mxeSbaz9RJFgcWhFysKLLYenXqSFz2HHvm39De9qV6iKW7aerqmHtV7oWvqUb2XF6qmHtV71ZC86o2+cq7ea8GRZfalVerNf+1MvTdiA6eX3lupgXPxe3vqySkX/PTeCdWju+p3U++90FU9S4+k0NCD3n/3u/5xmqcnKOXM0IuV6LmzFrK18uGj2HrIqUdOgz59FlzuOSoGsuyJ1nPUeySydL+oKtbprqayvQh6Uvn1QmbOOZxjjruKdPCib+si9cYeEW2eGpJFz5x+l7kPOA2Qi1dpO9Z91COhByg3c2xldfIu4WDLfqFrGEmk6+VxukYXCiE7ZX56VxWhh5eJ5+BVZJ5/+eiNVWSerPvojRcBeuFKRmxJ/B7NilX/yYgtxa86zTxEXtopfAvvepQSI3HyFQzfTT4q9EbZRs57ht0f2eMsZbslvGxlLAg/F8JHLPLpHNFx9HvY3yUfopNP1N2I8PjXo+lflwjqvR3Hu3iK7ok7iY3Ims8X+nQKvxNY9HRqG77YqJ59Vgqgq4GSncHJvnBcFFyURRd7+MrXRZ0+31LKLg9LTr9RJw2+paKjfjoo8/9T5gHXUT/5NwiaNUFhHJDSnIq3YOSvu2MwTgdc5b1XA6S5tgqcsx1neV/4gC50M2OdzKXO0nfVv+MH81w1dtf2WY0AOzUjKhXP3F2LerRhpbvvI/NU7jxn9ykK2r2d/pDf7WaQs6kv1c9721urn4AyY+kecyaSUUSly9mx6YFYRHWZRnN8OlgWP6ClWzx2+fXIzWOzVISZP7GQ8oTuKZYbj6BHX2OWrZu95+BJq8BtV6zb1DCjp7gx9TNmDamXZtDfbgazPHMlqLfP+LaEBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKOYPL39ecVO7v14AAAAASUVORK5CYII=" alt="JCorp">
+      <h2 class="section-title">Контакты</h2>
+      <p>Нашли баг, хотите предложить идею или просто сказать спасибо? Пишите — мы прочитаем всё.</p>
+      <a class="mail" href="mailto:JCorp-official@ya.ru">JCorp-official@ya.ru</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="fbrand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAAEGCAMAAAA9o9tzAAAA21BMVEX///8AAADbtpCQZjo6OjoAOjo6OmZmkLbb/////9uQOgAAADqQ2///25A6AAAAZrbb27a2tpCQZmZmZjo6OgBmZmaQtra229s6ZmZmOgA6ZpC22///27ZmOjo6Zrbb2/+2ZjoAOmY6kNtmZpC2tra2ttvb29vbtra2kGYAOpCQkLYAAGa2/////7ZmAAD/29vbtma2ZgD/tmbbkDpmtv8AZp0AZoEAWGYASUkAOigAKAAAFwAXAAAAACEgAAAAAElJAABYAABmtraQ29vb/9uQtttmttuQkGa2kJBBViycAAAEpklEQVR42u2d6VbbMBBGo8QEjEsKJIFCU0pIGpYWim2673vf/4maFZKRbMspp50ZvvuvnJSTe2SNZiR5qFQAAAAAAAAAAAAAAAAAAAAAAAAAAABQjhmhTmpeTp+gIXbK/Ay10+VnLDtVfndQT1t4gR70oAe9f+CnW0+ZnXY9vTmn7afQTm29RwS1ygHAlGotmASWlfrqmja5cH1+2YvuKdPbaCws6/ehBz3oQQ960IMe9KAHPehBD3rQgx70oAc96EEPetCDHvSgBz3oQU+Q3ubWdjNoTc9zg3p7Z5ftoXVJvbBaaxgH0YMdlopl9MLqnskh2n8oWK/zyBQSHTyWqZc/cHPUWQ2hn17HV46boI9eeGjKccAmzHjoVRumLF0u138K9UoP3YQjGXqLl7LE+RXolYopht/1tHy9jYZZGhbDl6uXbVfv9Z8MRhz3T5ot50dOOYTPPL0Mu+6Z9cU7J/ZHnz7jrXd+USbten7YEKXniplR7oJ92RKkFzumU1G6NZ+Z8tZLlouFlw0RevbE81zIwpoEvXj5ZXqao3JeGJK/SUImQYnxsm49miVTrOEM7HJ4NjP0Ujp4V2V/74CDXIaeNXhMyptb0ks5po+3pkcHT/CrNy49OniCd+YdenTwWKzPt6eXaIkrbr1Yz+A59GgRK/pMzNZL1YRNlx6tYuWueU49+mxeSbaz9RJFgcWhFysKLLYenXqSFz2HHvm39De9qV6iKW7aerqmHtV7oWvqUb2XF6qmHtV71ZC86o2+cq7ea8GRZfalVerNf+1MvTdiA6eX3lupgXPxe3vqySkX/PTeCdWju+p3U++90FU9S4+k0NCD3n/3u/5xmqcnKOXM0IuV6LmzFrK18uGj2HrIqUdOgz59FlzuOSoGsuyJ1nPUeySydL+oKtbprqayvQh6Uvn1QmbOOZxjjruKdPCib+si9cYeEW2eGpJFz5x+l7kPOA2Qi1dpO9Z91COhByg3c2xldfIu4WDLfqFrGEmk6+VxukYXCiE7ZX56VxWhh5eJ5+BVZJ5/+eiNVWSerPvojRcBeuFKRmxJ/B7NilX/yYgtxa86zTxEXtopfAvvepQSI3HyFQzfTT4q9EbZRs57ht0f2eMsZbslvGxlLAg/F8JHLPLpHNFx9HvY3yUfopNP1N2I8PjXo+lflwjqvR3Hu3iK7ok7iY3Ims8X+nQKvxNY9HRqG77YqJ59Vgqgq4GSncHJvnBcFFyURRd7+MrXRZ0+31LKLg9LTr9RJw2+paKjfjoo8/9T5gHXUT/5NwiaNUFhHJDSnIq3YOSvu2MwTgdc5b1XA6S5tgqcsx1neV/4gC50M2OdzKXO0nfVv+MH81w1dtf2WY0AOzUjKhXP3F2LerRhpbvvI/NU7jxn9ykK2r2d/pDf7WaQs6kv1c9721urn4AyY+kecyaSUUSly9mx6YFYRHWZRnN8OlgWP6ClWzx2+fXIzWOzVISZP7GQ8oTuKZYbj6BHX2OWrZu95+BJq8BtV6zb1DCjp7gx9TNmDamXZtDfbgazPHMlqLfP+LaEBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKOYPL39ecVO7v14AAAAASUVORK5CYII=" alt="JCorp">JCorp</div>
+    <div>© 2026 JCorp. Ради вас, для вас!</div>
+  </div>
+</footer>
+
+</body>
+</html>
